@@ -47,8 +47,7 @@ class SelfAttention(nn.Module):
         return self.unifyheads(out)
 
 
-
-
+"""
     torch.manual_seed(0)
 x = torch.randn(4, 10, 300)
 
@@ -68,3 +67,5 @@ with torch.no_grad():
 w = F.softmax(x @ x.transpose(1, 2) / math.sqrt(300), dim=-1)
 expected = w @ x
 print(torch.allclose(att1(x), expected, atol=1e-5))   # True
+
+"""
