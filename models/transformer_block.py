@@ -35,3 +35,4 @@ class TransformerBlock(nn.Module):
         x = self.do(x)
 
         return x                              # (b, t, e)
+
