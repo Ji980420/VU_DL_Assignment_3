@@ -3,6 +3,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from utilities.masking import mask_causal_
+
 
 class SelfAttention(nn.Module):
     """
@@ -10,11 +12,12 @@ class SelfAttention(nn.Module):
     Input and output: (batch, time, emb)
     """
 
-    def __init__(self, emb, heads=6):
+    def __init__(self, emb, heads=6, causal=False):
         super().__init__()
         assert emb % heads == 0, f'emb ({emb}) must be divisible by heads ({heads})'
 
         self.emb, self.heads = emb, heads
+        self.causal = causal                    # True: position i may only attend to positions j <= i
 
         self.tokeys    = nn.Linear(emb, emb, bias=False)
         self.toqueries = nn.Linear(emb, emb, bias=False)
@@ -34,6 +37,9 @@ class SelfAttention(nn.Module):
         # (b, h, t, s) @ (b, h, s, t) -> (b, h, t, t)
         weights = queries @ keys.transpose(-2, -1) / math.sqrt(s)
         assert weights.size() == (b, h, t, t)
+
+        if self.causal:
+            mask_causal_(weights)               # -inf above the diagonal, 0 after the softmax
 
         weights = F.softmax(weights, dim=-1)    # each row sums to 1 over the keys
 

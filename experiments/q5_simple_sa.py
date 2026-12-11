@@ -81,9 +81,7 @@ def main():
     pad_idx = w2i[".pad"]
     size = len(i2w)
 
-    model = simpleSelfAttention(amount_of_tokens=size, embedding_size=300, nr_classes=numcls).to(device)
-    #model = simpleSelfAttention(amount_of_tokens=size, embedding_size=300, nr_classes=numcls, pool='max').to(device)
-    #model = simpleSelfAttention(amount_of_tokens=size, embedding_size=300, nr_classes=numcls, pool='select').to(device)
+    model = simpleSelfAttention(amount_of_tokens=size, embedding_size=300, nr_classes=numcls, pool='select').to(device)
 
     batch_size = 256
     max_length = 256

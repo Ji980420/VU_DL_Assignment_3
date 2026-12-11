@@ -1,4 +1,4 @@
-from multihead_attention import SelfAttention
+from models.multihead_attention import SelfAttention
 import torch.nn as nn
 import torch
 class TransformerBlock(nn.Module):
@@ -8,10 +8,10 @@ class TransformerBlock(nn.Module):
     Input and output: (batch, time, emb)
     """
 
-    def __init__(self, emb, heads=6, ff_mult=4, dropout=0.1):
+    def __init__(self, emb, heads=6, ff_mult=4, dropout=0.1, causal=False):
         super().__init__()
 
-        self.attention = SelfAttention(emb, heads=heads)
+        self.attention = SelfAttention(emb, heads=heads, causal=causal)
 
         self.norm1 = nn.LayerNorm(emb)
         self.norm2 = nn.LayerNorm(emb)
